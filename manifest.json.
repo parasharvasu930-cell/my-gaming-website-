@@ -1,0 +1,24 @@
+
+{
+  "name": "DEKI GAMING",
+  "short_name": "DEKI GAMING",
+  "description": "Play, compete and improve with DEKI GAMING.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080b16",
+  "theme_color": "#a020f0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
