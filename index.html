@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>प्रभात गेमिंग</title>
+
+<style>
+* {
+box-sizing: border-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prabhat Gaming</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080b16;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  background: #11182b;
+  border-bottom: 2px solid #00f5ff;
+}
+
+header h1 {
+  color: #00f5ff;
+  margin: 0;
+}
+
+nav {
+  margin-top: 15px;
+}
+
+nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 40px 15px;
+}
+
+.hero h2 {
+  font-size: 32px;
+  color: #a855f7;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.card {
+  background: #151c30;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid #303b5c;
+}
+
+.card h3 {
+  color: #00f5ff;
+}
+
+button {
+  background: #00f5ff;
+  color: #080b16;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+#target {
+  background: #a855f7;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>PRABHAT GAMING</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#games">Games</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h2>ENTER THE GAME ZONE</h2>
+  <p>Play. Compete. Improve.</p>
+</section>
+
+<section class="games" id="games">
+
+  <div class="card">
+    <h3>🎯 Tap Challenge</h3>
+    <p>Tap the target as many times as possible in 15 seconds!</p>
+
+    <h2>Score: <span id="score">0</span></h2>
+    <p>Time: <span id="time">15</span> seconds</p>
+
+    <button id="start" onclick="startGame()">
+      Start Game
+    </button>
+
+    <button id="target" onclick="tapTarget()" disabled>
+      TAP ME!
+    </button>
+
+    <p id="message">Ready to play?</p>
+  </div>
+
+  <div class="card">
+    <h3>🚀 Space Adventure</h3>
+    <p>Coming soon...</p>
+  </div>
+
+  <div class="card">
+    <h3>⚡ Speed Runner</h3>
+    <p>Coming soon...</p>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 Prabhat Gaming</p>
+  <p>Made with HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+let score = 0;
+let time = 15;
+let timer;
+
+function startGame() {
+  score = 0;
+  time = 15;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("time").textContent = time;
+  document.getElementById("message").textContent = "Game started!";
+
+  document.getElementById("start").disabled = true;
+  document.getElementById("target").disabled = false;
+
+  clearInterval(timer);
+
+  timer = setInterval(function() {
+    time--;
+
+    document.getElementById("time").textContent = time;
+
+    if (time <= 0) {
+      clearInterval(timer);
+
+      document.getElementById("target").disabled = true;
+      document.getElementById("start").disabled = false;
+
+      document.getElementById("message").textContent =
+        "Game over! Your score: " + score;
+    }
+  }, 1000);
+}
+
+function tapTarget() {
+  if (time <= 0) return;
+
+  score++;
+
+  document.getElementById("score").textContent = score;
+}
+</script>
+
+</body>
+</html>
+
+
+
